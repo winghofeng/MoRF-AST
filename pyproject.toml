@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "morf-reconstruction"
+version = "0.2.0"
+description = "Modal Residual Flow Matching for full-field reconstruction from sparse observations"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Wingho Feng" },
+  { name = "Quanwang Li" },
+  { name = "Ming Zhong" },
+  { name = "Jingyu Yang" },
+  { name = "Chen Wang" },
+]
+dependencies = [
+  "numpy>=1.17",
+  "scipy>=1.5",
+  "scikit-learn",
+  "torch>=1.13",
+  "zuko>=0.1.5",
+]
+
+[project.optional-dependencies]
+plot = [
+  "matplotlib>=3.5",
+  "pandas",
+  "scienceplots>=2",
+  "Pillow",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+morf = ["_vendor/torchcfm/LICENSE"]

@@ -1,0 +1,194 @@
+{
+  "dimensions": [
+    96,
+    128,
+    192,
+    320
+  ],
+  "dimension": 192,
+  "training_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "training_sizes": [
+    250,
+    500,
+    1000,
+    2000,
+    4000,
+    8000
+  ],
+  "steps": 4,
+  "draws": 128,
+  "chunk": 8,
+  "observation_seed": 7,
+  "posterior_seed": 1729,
+  "domains": [
+    "U0",
+    "O_LH",
+    "O_HF",
+    "O_HD",
+    "O_LD",
+    "O_DS",
+    "O_BA",
+    "O_DSH",
+    "O_LM",
+    "C_REF",
+    "C_MEAN",
+    "C_COM",
+    "C_LAT",
+    "C_MIX"
+  ],
+  "main_methods": [
+    "morf",
+    "ensemble",
+    "mixture",
+    "gaussian",
+    "nsf"
+  ],
+  "context_grid": [
+    25,
+    50,
+    100,
+    200,
+    400,
+    800,
+    1500
+  ],
+  "context_repetitions": 200,
+  "sensor_counts": [
+    12,
+    16,
+    20,
+    40
+  ],
+  "guidance_steps": 100,
+  "guidance_draws": 512,
+  "steps_grid": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    50,
+    100,
+    200
+  ],
+  "draws_grid": [
+    64,
+    128,
+    256,
+    512
+  ],
+  "gate_scales": [
+    0.5,
+    0.8,
+    1,
+    1.25,
+    2
+  ],
+  "fixed_field_event": 795,
+  "history_dwells": [
+    75,
+    150,
+    300,
+    600,
+    1200,
+    2400
+  ],
+  "history_seeds": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "hsmm": {
+    "n_states": 2,
+    "target_bin_seconds": 60.0,
+    "max_duration_bins": 192,
+    "minimum_duration_bins": 2,
+    "minimum_persistent_segment_bins": 4.5,
+    "duration_log_sigma": 0.65,
+    "duration_candidate_count": 11,
+    "duration_prior_fraction": 0.35,
+    "em_iterations": 10,
+    "em_tolerance": 1e-05,
+    "variance_floor": 0.05,
+    "weight_floor": 1e-06,
+    "minimum_causal_bins": 8,
+    "minimum_available_frames": 5
+  },
+  "models": {
+    "morf": {
+      "batch": 512,
+      "condition": "mu",
+      "depth": 6,
+      "epochs": 2000,
+      "gradient_clip": 1.0,
+      "learning_rate": 0.0005,
+      "normalize_condition": true,
+      "patience": 250,
+      "width": 256
+    },
+    "ensemble": {
+      "batch": 512,
+      "beta_nll": 0.5,
+      "epochs": 3000,
+      "learning_rate": 0.001,
+      "mse_warmup": 0,
+      "n_members": 10,
+      "patience": 250,
+      "variance_floor": 0.0001,
+      "width": 64
+    },
+    "mixture": {
+      "covariance_regularization": 1e-06,
+      "max_components": 20,
+      "residual_dimensions": 64
+    },
+    "guidance_prior": {
+      "batch": 256,
+      "depth": 6,
+      "epochs": 2000,
+      "learning_rate": 0.0005,
+      "patience": 250,
+      "width": 256
+    },
+    "nsf": {
+      "transforms": 6,
+      "width": 64,
+      "bins": 8,
+      "epochs": 2000,
+      "patience": 250,
+      "batch": 512,
+      "learning_rate": 0.0005,
+      "gradient_clip": 1.0
+    },
+    "plain_y": {
+      "width": 256,
+      "depth": 6,
+      "epochs": 2000,
+      "patience": 250,
+      "batch": 512,
+      "learning_rate": 0.0002,
+      "normalize_condition": true,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    },
+    "plain_mu": {
+      "width": 256,
+      "depth": 6,
+      "epochs": 2000,
+      "patience": 250,
+      "batch": 512,
+      "learning_rate": 0.0005,
+      "normalize_condition": true,
+      "weight_decay": 0.0001,
+      "gradient_clip": 1.0
+    }
+  }
+}
